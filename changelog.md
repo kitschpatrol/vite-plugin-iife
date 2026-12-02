@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
+
+## [2.2.1] - 2026-12-02
+
+### Fixed
+
+- Fix IIFE URL imports failing on Windows when Vite’s project root and resolved file paths use different separators.
+
+### Security
+
+- Fix a path traversal issue in the `/__iife/` dev-server endpoint that could expose scripts from sibling directories.
+
+### Documentation
+
+- Add a changelog covering past releases and update the README’s contribution guidance to describe the tools used to maintain the project.
+
+### Maintenance
+
+- Generate changelog entries with `chagent` 0.8 during `pnpm release` and upgrade the GitHub release-notes action to v3.
+- Refresh shared-config, Vitest, Playwright, Vite for development, and pnpm. Adopt shared lint defaults and remove obsolete pnpm workspace settings ([#8](https://github.com/kitschpatrol/vite-plugin-iife/pull/8)).
+- Refresh the GitHub Actions used for CI, repository metadata sync, and automated dependency updates.
+
 ## [2.2.0] - 2026-11-02
 
 ### Added
@@ -250,3 +272,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [2.1.2]: https://github.com/kitschpatrol/vite-plugin-iife/compare/v2.1.1...v2.1.2
 [2.1.3]: https://github.com/kitschpatrol/vite-plugin-iife/compare/v2.1.2...v2.1.3
 [2.2.0]: https://github.com/kitschpatrol/vite-plugin-iife/compare/v2.1.3...v2.2.0
+[2.2.1]: https://github.com/kitschpatrol/vite-plugin-iife/compare/v2.2.0...v2.2.1
