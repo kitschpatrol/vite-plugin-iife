@@ -171,7 +171,8 @@ async function buildIife(
 			minify: minifyResolved,
 			...(Number(viteVersion.split('.', 1)[0]) >= 8
 				? { rolldownOptions: bundlerOptions }
-				: { rollupOptions: bundlerOptions }),
+				: // eslint-disable-next-line ts/no-deprecated -- Only used with Vite 5–7, which don't support `rolldownOptions`.
+					{ rollupOptions: bundlerOptions }),
 			target: 'es6',
 			write: false,
 		},
